@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>For You ❤️ — Happy Anniversary</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root{
+      --accent:#b5179e;
+      --accent-2:#d6336c;
+      --muted:#555;
+      --glass: rgba(255,255,255,0.9);
+    }
+    html,body{height:100%}
+    body{
+      margin:0;
+      min-height:100vh;
+      background: radial-gradient(circle at top, #fff0f5, #f6d6e6);
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      color:#222;
+    }
+
+    .container{
+      width:100%;
+      max-width:900px;
+      background:rgba(255,255,255,0.75);
+      backdrop-filter: blur(14px);
+      border-radius:24px;
+      padding:48px 40px;
+      box-shadow:0 30px 60px rgba(0,0,0,0.08);
+      text-align:center;
+      transform:translateY(0);
+      transition:transform .35s ease, opacity .35s ease;
+    }
+
+    header h1{
+      margin:0 0 8px;
+      font-size:2.2rem;
+      color:var(--accent-2);
+      line-height:1.05;
+    }
+    .name{
+      font-size:1.05rem;
+      color:#6a1b9a;
+      margin-bottom:26px;
+      font-weight:500;
+    }
+
+    .countdown{
+      display:flex;
+      justify-content:center;
+      gap:14px;
+      margin-bottom:30px;
+      flex-wrap:wrap;
+    }
+    .time-box{
+      background:var(--glass);
+      padding:12px 16px;
+      border-radius:12px;
+      min-width:84px;
+      box-shadow:0 10px 20px rgba(0,0,0,0.06);
+      text-align:center;
+    }
+    .time-box .value{
+      display:block;
+      font-size:1.5rem;
+      font-weight:700;
+      color:var(--accent);
+    }
+    .time-box .label{
+      font-size:0.72rem;
+      color:var(--muted);
+      letter-spacing:0.4px;
+      margin-top:4px;
+    }
+
+    p.lead{
+      font-size:1.02rem;
+      line-height:1.7;
+      color:#333;
+      margin:18px 0;
+    }
+    p.highlight{
+      font-weight:600;
+      color:var(--accent);
+      margin-top:20px;
+      font-size:1.02rem;
+    }
+
+    footer{
+      margin-top:28px;
+      font-size:0.85rem;
+      color:#666;
+    }
+
+    /* reduce motion preferences */
+    @media (prefers-reduced-motion: reduce){
+      .container{ transition:none; animation:none; }
+    }
+
+    @media (max-width:600px){
+      header h1{ font-size:1.8rem; }
+      .container{ padding:32px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container" role="main">
+    <header>
+      <h1>Happy 1 Month Anniversary ❤️</h1>
+      <div class="name">For my Rasmalai 💖</div>
+    </header>
+
+    <section class="countdown" aria-label="Elapsed time since start">
+      <div class="time-box" aria-hidden="false">
+        <span id="days" class="value">0</span>
+        <small class="label">DAYS</small>
+      </div>
+      <div class="time-box">
+        <span id="hours" class="value">00</span>
+        <small class="label">HOURS</small>
+      </div>
+      <div class="time-box">
+        <span id="minutes" class="value">00</span>
+        <small class="label">MINUTES</small>
+      </div>
+      <div class="time-box">
+        <span id="seconds" class="value">00</span>
+        <small class="label">SECONDS</small>
+      </div>
+    </section>
+
+    <div aria-live="polite" aria-atomic="true" id="statusMessage" style="min-height:1.2em;"></div>
+
+    <p class="lead">
+      It’s crazy how one month with you already feels special in a way I didn’t expect.
+      In this short time, you’ve become my comfort, my calm, and my favorite part of the day.
+    </p>
+
+    <p class="lead">
+      My Rasmalai, my Kuchupuchu, my Cutie Patotiee, my Jaaneman, my Maalkin,
+      my Madam Mommy, my pyari si sweet si pretty bacchi — you don’t even realize
+      how much happiness you bring into my life just by being you.
+    </p>
+
+    <p class="lead">
+      I love the way you exist in my life so naturally. No pressure, no pretending.
+      Just us, growing, learning, laughing, and choosing each other every day.
+    </p>
+
+    <p class="highlight">You’re special to me. Always. 💖🤍</p>
+
+    <footer>From <time datetime="2024-03-03">3 March 2024</time> → <time datetime="2026-01-20">20 January 2026</time></footer>
+  </main>
+
+  <script>
+    // Use UTC dates to avoid timezone drift when computing multi-day diffs.
+    const startDate = new Date(Date.UTC(2024, 2, 3, 0, 0, 0)); // months: 0=Jan, so 2=Mar
+    const endDate   = new Date(Date.UTC(2026, 0, 20, 0, 0, 0)); // 0 = Jan
+
+    const elDays = document.getElementById('days');
+    const elHours = document.getElementById('hours');
+    const elMinutes = document.getElementById('minutes');
+    const elSeconds = document.getElementById('seconds');
+    const status = document.getElementById('statusMessage');
+
+    function pad(n, width = 2) {
+      return String(n).padStart(width, '0');
+    }
+
+    function formatAndRender(diffMs) {
+      // clamp at 0
+      const diff = Math.max(0, Math.floor(diffMs / 1000));
+
+      const seconds = diff % 60;
+      const minutes = Math.floor((diff / 60)) % 60;
+      const hours = Math.floor((diff / 3600)) % 24;
+      const days = Math.floor(diff / (3600 * 24));
+
+      elDays.textContent = days;
+      elHours.textContent = pad(hours);
+      elMinutes.textContent = pad(minutes);
+      elSeconds.textContent = pad(seconds);
+    }
+
+    function update() {
+      const now = new Date();
+      // Compare using UTC time values to match our UTC inputs.
+      const nowUtc = new Date(Date.UTC(
+        now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(),
+        now.getUTCHours(), now.getUTCMinutes(), now.getUTCSeconds()
+      ));
+
+      if (nowUtc < endDate) {
+        // Show elapsed time since start up to 'now'
+        const diff = nowUtc - startDate;
+        formatAndRender(diff);
+        status.textContent = '';
+      } else {
+        // Anniversary reached — show final total duration (endDate - startDate)
+        const total = endDate - startDate;
+        formatAndRender(total);
+        status.textContent = 'Anniversary reached — celebrating the memories!';
+      }
+    }
+
+    // Initial render
+    update();
+
+    // Update every second unless user requests reduced motion
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReduced) {
+      setInterval(update, 1000);
+    }
+  </script>
+</body>
+</html>
